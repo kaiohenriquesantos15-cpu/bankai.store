@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BANKAI — Loja de Streetwear | Camisas, Moletons, Conjuntos e Shorts</title>
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header role="banner">
+  <div class="header-left">
+    <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Abrir menu de categorias">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="logo" onclick="closePDP()" aria-label="BANKAI">
+      <span style="font-family:'Archivo Black';font-size:22px;letter-spacing:2px;color:#fff;">BANKAI</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="openAuth()">Entrar</button>
+    <button class="icon-btn cart-btn" id="cartBtn" onclick="toggleCart(true)" aria-label="Carrinho">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 6h15l-1.5 9h-12z"/>
+        <path d="M6 6L5 3H2"/>
+        <circle cx="9" cy="20" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="18" cy="20" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="cart-count is-zero" id="cartCount">0</span>
+    </button>
+  </div>
+  <div class="toast-wrap" id="toastWrap"></div>
+</header>
+
+<main id="conteudo">
+<section class="hero" aria-label="Destaque da coleção">
+  <div class="hero-content">
+    <p class="eyebrow">Coleção atual</p>
+    <h1>Peças pra quem<br>vive na rua</h1>
+    <p>Streetwear com camisas, calças, moletons, shorts e conjuntos pensados pro dia a dia. Navegue à vontade — o cadastro só aparece na hora de fechar a compra.</p>
+    <button class="btn-accent" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Ver produtos</button>
+  </div>
+  <div class="hero-side">
+    <div class="hero-stat"><strong id="totalProdutos">...</strong>Peças na coleção</div>
+    <div class="hero-stat"><strong>5</strong>Categorias</div>
+  </div>
+</section>
+
+<div class="filter-bar" id="filterBar" role="navigation" aria-label="Filtrar por categoria">
+  <button class="filter-label" onclick="toggleMenu()">Filtrar</button>
+  <span class="filter-current" id="filterCurrent">Todos</span>
+</div>
+
+<section class="grid" id="grid" aria-label="Catálogo de produtos">
+  <p style="color:#999; width:100%; text-align:center; grid-column: 1 / -1; margin-top: 50px;">Carregando catálogo...</p>
+</section>
+</main>
+
+<footer>
+  <p><strong>BANKAI</strong> — streetwear pra quem vive na rua.</p>
+  <p>Camisas · Calças · Moletons · Shorts · Conjuntos</p>
+  <p>© 2026 BANKAI. Todos os direitos reservados.</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<div class="pdp" id="pdp">
+  <button class="pdp-close" onclick="closePDP()">×</button>
+  <div class="pdp-inner">
+    <div class="pdp-gallery">
+      <div class="pdp-main-img" id="pdpImg">IMAGEM EM BREVE</div>
+      <div class="pdp-thumbs" id="pdpThumbs"></div>
+    </div>
+    <div class="pdp-info">
+      <div class="pdp-cat" id="pdpCat"></div>
+      <h1 class="pdp-name" id="pdpName"></h1>
+      <div class="pdp-price" id="pdpPrice"></div>
+      <div class="pdp-installment" id="pdpInstallment"></div>
+      <div class="pdp-section">
+        <div class="pdp-section-title">Tamanho</div>
+        <div class="size-options" id="pdpSizes"></div>
+      </div>
+      <div class="pdp-section" id="pdpColorSection">
+        <div class="pdp-section-title">Cor</div>
+        <div class="color-options" id="pdpColors"></div>
+        <div class="color-label" id="pdpColorLabel"></div>
+      </div>
+      <div class="pdp-obs" id="pdpObs"></div>
+      <button class="pdp-add" id="pdpAddBtn" onclick="addFromPDP()">Adicionar ao carrinho</button>
+      <div class="pdp-hint" id="pdpHint">Selecione tamanho e cor</div>
+    </div>
+  </div>
+</div>
+
+<aside class="menu-drawer" id="menuDrawer">
+  <div class="menu-drawer-head">
+    <h3>Categorias</h3>
+    <button class="close-btn" onclick="toggleMenu(false)">×</button>
+  </div>
+  <div class="menu-cats" id="menuCats">
+    <button data-cat="Todos" class="active" onclick="selectCategory('Todos')">Todos</button>
+    <button data-cat="Camisas" onclick="selectCategory('Camisas')">Camisas</button>
+    <button data-cat="Calças" onclick="selectCategory('Calças')">Calças</button>
+    <button data-cat="Moletons" onclick="selectCategory('Moletons')">Moletons</button>
+    <button data-cat="Shorts" onclick="selectCategory('Shorts')">Shorts</button>
+    <button data-cat="Conjuntos" onclick="selectCategory('Conjuntos')">Conjuntos</button>
+  </div>
+</aside>
+
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Seu carrinho</h3>
+    <button class="close-btn" onclick="toggleCart(false)">×</button>
+  </div>
+  <div class="drawer-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row">
+      <span>Subtotal</span>
+      <strong id="cartSubtotal">R$ 0,00</strong>
+    </div>
+    <button class="checkout-btn" onclick="handleCheckout()">Finalizar compra</button>
+  </div>
+</aside>
+
+<!-- MODAL ATUALIZADO (SÓ CADASTRO COMO PRINCIPAL) -->
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeAll()">×</button>
+    <div class="modal-note" id="authNote">Finalizar Compra</div>
+    <h2>Crie sua conta</h2>
+    
+    <form class="form-panel active" id="cadastroPanel" onsubmit="return handleAuthSubmit(event)">
+      <div>
+        <label>Nome completo</label>
+        <input type="text" name="nome_cadastro" required placeholder="Seu nome">
+      </div>
+      <div>
+        <label>CPF</label>
+        <input type="text" name="cpf_cadastro" required placeholder="000.000.000-00">
+      </div>
+      <div>
+        <label>E-mail</label>
+        <input type="email" name="email_cadastro" required placeholder="seuemail@exemplo.com">
+      </div>
+      <div>
+        <label>Senha</label>
+        <input type="password" name="senha_cadastro" required placeholder="Crie uma senha">
+      </div>
+      <div>
+        <label>Endereço de Entrega</label>
+        <input type="text" name="endereco_cadastro" required placeholder="Rua, Número, Bairro, Cidade - Estado">
+      </div>
+      <button class="submit-btn" type="submit">Finalizar e Pagar</button>
+      
+      <!-- Link para quem já tem conta -->
+      <div style="text-align: center; margin-top: 20px; font-size: 13px; color: #999;">
+        Já tenho uma conta? <a href="#" onclick="switchTab('login'); return false;" style="color: #fff; text-decoration: underline;">Entrar</a>
+      </div>
+    </form>
+
+    <!-- FORMULÁRIO DE LOGIN (ESCONDIDO POR PADRÃO) -->
+    <form class="form-panel" id="loginPanel" onsubmit="return handleAuthSubmit(event)">
+      <div>
+        <label>E-mail</label>
+        <input type="email" name="email_login" required placeholder="seuemail@exemplo.com">
+      </div>
+      <div>
+        <label>Senha</label>
+        <input type="password" name="senha_login" required placeholder="••••••••">
+      </div>
+      <button class="submit-btn" type="submit">Entrar e Pagar</button>
+
+      <div style="text-align: center; margin-top: 20px; font-size: 13px; color: #999;">
+        Não tem conta? <a href="#" onclick="switchTab('cadastro'); return false;" style="color: #fff; text-decoration: underline;">Cadastrar</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
